@@ -5,7 +5,8 @@ const cursoSchema = new mongoose.Schema({
     titulo: {
         type: String,
         required: true,
-        trim: true
+        trim: true, 
+        unique: true
     },
     descripcion: {
         type: String,

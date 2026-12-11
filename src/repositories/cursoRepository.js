@@ -6,7 +6,7 @@ import cursos from "../models/curso.js";
 class CursoRepository extends IRepository {
 
     // metodo get
-    async obtenerTodosR() {
+    async obtenerTodos() {
         try {
             // los datos se obtienen de la base de datos
             return await cursos.find();
@@ -16,7 +16,7 @@ class CursoRepository extends IRepository {
         }
     }
 
-    async encontrarR(id) {
+    async encontrar(id) {
 
         try {
             const encontrado = await cursos.findById(id);
@@ -30,7 +30,7 @@ class CursoRepository extends IRepository {
     }
 
     // metodo post
-    async agregarR(datos) {
+    async agregar(datos) {
 
         try {
             const nuevo = await cursos.create(datos);
@@ -43,13 +43,12 @@ class CursoRepository extends IRepository {
     }
 
     // metodo put
-
-    async actualizarR(id, datos) {
+    async editar(id, datos) {
 
         try {
-            const actualizado = await cursos.findByIdAndUpdate(id, datos);
+            const editado = await cursos.findByIdAndUpdate(id, datos);
             console.log(`actualización correcta`);
-            return actualizado;
+            return editado;
         } catch (error) {
             console.error('Error al actualizar:', error.message);
             throw error;
@@ -58,7 +57,7 @@ class CursoRepository extends IRepository {
     }
 
     // metodo delete
-    async eliminarR(id) {
+    async eliminar(id) {
 
         try {
             const eliminado = await cursos.findByIdAndDelete(id);
@@ -73,4 +72,4 @@ class CursoRepository extends IRepository {
 
 }; 
 
-export default CursoRepository(); 
+export default new CursoRepository(); 

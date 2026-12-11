@@ -1,22 +1,33 @@
 
-import 'dotenv/config'; 
-import express from 'express'; 
-import cors from 'cors'; 
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
 import conexionDB from './src/config/database.js';
+import cursoRouter from './src/routes/cursoRoutes.js';
 
-
-const app = express(); 
+const app = express();
 
 // puerto
-const port = process.env.PORT || 3000; 
+const port = process.env.PORT || 3000;
 
-app.use(cors()); 
-app.use(express.json()); 
+app.use(cors());
+app.use(express.json());
+app.set("json spaces", 4);
 
-conexionDB(); 
+conexionDB();
 
-app.listen(port, ()=>{
-    console.log(`Servidor conectado al puerto ${port}`); 
+
+// rutas
+// http://www.localhost:3000
+// app.use('/', (req, res) => {
+//     res.status(200).send('si anda'); 
+//     console.log('si anda')
+// });
+
+app.use('/cursos', cursoRouter);
+
+app.listen(port, () => {
+    console.log(`Servidor conectado al puerto ${port}`);
 })
 
 

@@ -25,7 +25,7 @@ conexionDB();
 //     res.status(200).send('si anda'); 
 //     console.log('si anda')
 // });
-
+ 
 app.use('/cursos', cursoRouter);
 app.use('/auth', authRouter);
 app.use('/usuarios', usuarioRouter);

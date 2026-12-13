@@ -23,6 +23,7 @@ export async function loginController(req, res) {
 
     try {
         const { email, contrasenia } = req.body;
+        
         const resultado = await loginUsuario(email, contrasenia);
 
         return res.status(200).send({ mensaje: "Sesión iniciada", datos: resultado });

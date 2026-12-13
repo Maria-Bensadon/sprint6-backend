@@ -30,12 +30,13 @@ class UsuarioRepository extends IRepository {
     }
 
     // sirve para la autenticacion
-    async buscarEmail (email) {
+    async buscarEmail(datos) {
 
         try {
-            const email = await usuarios.findOne(email); 
+            const { email } = datos;
+            const resultado = await usuarios.findOne({ email }, '+contrasenia');
             console.log(`Email Encontrado`);
-            return email;
+            return resultado;
 
         } catch (error) {
             console.error(`Error: `, error.message);
@@ -50,6 +51,7 @@ class UsuarioRepository extends IRepository {
             const nuevo = await usuarios.create(datos);
             console.log(`Agregado`);
             return nuevo;
+
         } catch (error) {
             console.error(`Error al agregar usuario`, error.message);
             throw error;

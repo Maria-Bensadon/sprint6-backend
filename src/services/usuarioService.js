@@ -1,4 +1,4 @@
-
+import bcrypt from "bcryptjs";
 import UsuarioRepository from "../repositories/usuarioRepository.js";
 
 
@@ -23,8 +23,34 @@ export async function obtenerPorId(id) {
 export async function agregarUsuario(datos) {
 
     try {
-        return await UsuarioRepository.agregar(datos);
+
+        const { email, contrasenia, rol } = datos;
+
+        // 1. Verificar si ya existe el email
+        const existe = await UsuarioRepository.buscarEmail(email);
+
+        if (existe) {
+            throw new Error(`El email ya esta registrado`);
+        }
+
+        // 2. Convertir a texto plano
+        const encriptado = await bcrypt.hash(contrasenia, 10);
+
+        // 3. Nueva instancia
+        const nuevoUsuario = await UsuarioRepository.agregar({
+            email,
+            contrasenia: encriptado,
+            rol 
+        });
+
+        // 4. Sobreescribir la contraseña
+        nuevoUsuario.contrasenia = undefined;
+
+        return nuevoUsuario;
+
+
     } catch (error) {
+
         console.error(`Error en agregarUsuario(): `, error.message);
         throw error;
     }

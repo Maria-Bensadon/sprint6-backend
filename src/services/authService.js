@@ -1,3 +1,4 @@
+
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import usuarioRepository from "../repositories/usuarioRepository.js";
@@ -7,22 +8,25 @@ export async function registrarUsuario(datos) {
 
     try {
 
-        // verificar si existe
-        const existe = await usuarioRepository.buscarEmail(datos);
+        const { email, contrasenia } = datos;
+
+        // 1. Verificar si ya existe el email
+        const existe = await usuarioRepository.buscarEmail({ email });
 
         if (existe) {
             throw new Error(`El email ya esta registrado`);
         }
 
-        // convertir a texto plano
-        const encriptado = await bcrypt.hash(datos.contrasenia, 10);
+        // 2. Convertir a texto plano
+        const encriptado = await bcrypt.hash(contrasenia, 10);
 
-        // nueva instancia
-        const nuevoUsuario = await usuarioRepository.agregarUsuario({
-            ...datos,
+        // 3. Nueva instancia
+        const nuevoUsuario = await usuarioRepository.agregar({
+            email,
             contrasenia: encriptado
         });
 
+        // 4. Sobreescribir la contraseña
         nuevoUsuario.contrasenia = undefined;
 
         return nuevoUsuario;
@@ -41,7 +45,8 @@ export async function loginUsuario(email, contrasenia) {
 
     try {
 
-        const usuario = await usuarioRepository.buscarEmail(email);
+        
+        const usuario = await usuarioRepository.buscarEmail({email});
 
         if (!usuario) {
             throw new Error(`Credenciales Inválidas`);
@@ -58,8 +63,7 @@ export async function loginUsuario(email, contrasenia) {
             rol: usuario.rol
         },
             process.env.JWT_SECRET,
-            { ex: "24h" }
-
+            { expiresIn: "24h" }
         );
 
         usuario.contrasenia = undefined;

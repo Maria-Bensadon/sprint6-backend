@@ -20,6 +20,7 @@ const cursoSchema = new mongoose.Schema({
     },
     nivel: {
         type: String,
+        enum: ['introductorio', 'intermedio', 'avanzado'],
         default: 'basico',
         trim: true
     },

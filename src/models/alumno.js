@@ -7,7 +7,7 @@ const alumnoSchema = new mongoose.Schema({
     usuarioID: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario',
-        require: true
+        required: true
     },
 
     nombre: {

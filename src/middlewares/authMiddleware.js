@@ -15,7 +15,9 @@ export function verificarToken(req, res, next) {
         }
 
         // 4. Verificar firma y expiración del token con la clave secreta
-        jwt.verify(token, process.env.JWT_SECRET);
+        const datosVerificados = jwt.verify(token, process.env.JWT_SECRET);
+
+        req.usuario = datosVerificados; 
 
         // 5. Si el token es válido, continuar al siguiente middleware o controlador
         next();

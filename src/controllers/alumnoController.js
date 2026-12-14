@@ -5,6 +5,7 @@ import {
     editarAlumno,
     eliminarAlumno
 } from '../services/alumnoService.js';
+import { registrarUsuario } from '../services/authService.js';
 
 
 // metodo get
@@ -17,7 +18,9 @@ export async function obtenerTodosController(req, res) {
         }
 
         return res.status(200).send({ mensaje: "Alumnos recuperados", datos: alumnos });
+
     } catch (error) {
+
         res.status(500).send({
             mensaje: `Error obtenerTodosController()`,
             error: error.message
@@ -37,43 +40,52 @@ export async function obtenerPorIdController(req, res) {
         }
 
         return res.status(200).send({ mensaje: "Alumno recuperado", datos: alumno });
+
     } catch (error) {
+
         res.status(500).send({
             mensaje: `Error 500: obtenerPorIdController()`,
             error: error.message
         });
+
     }
 }
 
 // metodo post
 export async function agregarAlumnoController(req, res) {
     try {
-        const { nombre, avatar } = req.body;
-        const { id: usuarioID } = req.usuario;
+        const { email, contrasenia, nombre } = req.body;
 
-        const alumno = await agregarAlumno({ usuarioID, nombre, avatar });
-
-        if (!alumno) {
-            return res.status(400).send({
-                mensaje: `Error 400 en agregarAlumnoController()`
-            });
+        if (!email || !contrasenia || !nombre) {
+            return res.status(400).send({ mensaje: "Faltan datos obligatorios" });
         }
 
-        return res.status(201).send({ mensaje: "Alumno agregado", datos: alumno });
+        const usuario = await registrarUsuario(req.body);
+
+        return res.status(201).send({ mensaje: "Alumno agregado", datos: usuario });
+
     } catch (error) {
+
         res.status(500).send({
             mensaje: `Error 500: agregarAlumnoController()`,
             error: error.message
         });
+
     }
 }
 
 // metodo put
 export async function editarAlumnoController(req, res) {
     try {
+        // ficha del alumno
         const { id } = req.params;
+
+        // datos nuevos
         const { nombre, avatar } = req.body;
-        const { id: usuarioID, rol } = req.usuario;
+
+        // quien edita
+        const usuarioID = req.usuario.id;
+        const rol = req.usuario.rol;
 
         const alumno = await editarAlumno(id, { nombre, avatar, usuarioID, rol });
 
@@ -84,11 +96,14 @@ export async function editarAlumnoController(req, res) {
         }
 
         return res.status(200).send({ mensaje: "Alumno editado", datos: alumno });
+
     } catch (error) {
+
         res.status(500).send({
             mensaje: `Error 500: editarAlumnoController()`,
             error: error.message
         });
+
     }
 }
 
@@ -105,7 +120,9 @@ export async function eliminarAlumnoController(req, res) {
         }
 
         return res.status(200).send({ mensaje: "Alumno eliminado", datos: alumno });
+        
     } catch (error) {
+
         res.status(500).send({
             mensaje: `Error 500: eliminarAlumnoController()`,
             error: error.message

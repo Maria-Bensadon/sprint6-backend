@@ -6,6 +6,7 @@ import conexionDB from './src/config/database.js';
 import cursoRouter from './src/routes/cursoRoutes.js';
 import authRouter from './src/routes/authRoutes.js';
 import usuarioRouter from './src/routes/usuarioRoutes.js';
+import alumnoRouter from './src/routes/alumnoRoutes.js';
 
 const app = express();
 
@@ -29,6 +30,7 @@ conexionDB();
 app.use('/cursos', cursoRouter);
 app.use('/auth', authRouter);
 app.use('/usuarios', usuarioRouter);
+app.use('/alumnos', alumnoRouter); 
 
 
 

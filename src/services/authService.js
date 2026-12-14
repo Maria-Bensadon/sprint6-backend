@@ -2,29 +2,48 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import usuarioRepository from "../repositories/usuarioRepository.js";
+import { agregarAlumno } from "./alumnoService.js";
 
 
-export async function registrarUsuario(datos) {
+export async function registrarUsuario(datos, rol) {
 
     try {
 
-        const { email, contrasenia } = datos;
 
-        // 1. Verificar si ya existe el email
+        const { email, contrasenia, nombre, avatar } = datos;
+
+        // 1. Verificar que no sea admin
+        if ((rol !== "admin") && (!nombre)) {
+            
+            throw new Error(`Falta el nombre`); 
+        }
+
+        // 2. Verificar si ya existe el email
         const existe = await usuarioRepository.buscarEmail({ email });
 
         if (existe) {
             throw new Error(`El email ya esta registrado`);
         }
 
-        // 2. Convertir a texto plano
+        // 3. Convertir a texto plano
         const encriptado = await bcrypt.hash(contrasenia, 10);
 
-        // 3. Nueva instancia
+        // 4. Nueva instancia
         const nuevoUsuario = await usuarioRepository.agregar({
             email,
             contrasenia: encriptado
         });
+
+        if (nuevoUsuario.rol !== "admin") {
+            await agregarAlumno(
+                {
+                    usuarioID: nuevoUsuario._id,
+                    nombre, 
+                    avatar
+                }
+            );
+        }
+
 
         // 4. Sobreescribir la contraseña
         nuevoUsuario.contrasenia = undefined;

@@ -34,7 +34,7 @@ export async function agregarAlumno(datos) {
 
         const existe = await AlumnoRepository.buscarPorUsuario({ usuarioID });
         if (existe) {
-            throw new Error(`El usuario ya tiene una ficha de alumno registrada`);
+            throw new Error(`El usuario ya existe`);
         }
 
         return await AlumnoRepository.agregar({
@@ -58,7 +58,7 @@ export async function editarAlumno(id, datos) {
         }
 
         if (rol !== 'admin' && alumno.usuarioID.toString() !== usuarioID) {
-            throw new Error(`No tenés permiso para editar esta ficha`);
+            throw new Error(`No podes editar un alumno`);
         }
 
         return await AlumnoRepository.editar(id, {

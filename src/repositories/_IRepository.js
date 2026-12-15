@@ -1,24 +1,24 @@
 
 class IRepository {
 
-    obtenerTodosR() {
-        throw new Error("Método 'obtenerTodosR()' no implementado");
+    obtenerTodos() {
+        throw new Error("Método 'obtenerTodos()' no implementado");
     }
 
-    encontrarR(id) {
-        throw new Error("Método 'encontrarR()' no implementado");
+    encontrar(id) {
+        throw new Error("Método 'encontrar()' no implementado");
     }
 
-    crearR(datos) {
-        throw new Error("Método 'crearR()' no implementado");
+    crear(datos) {
+        throw new Error("Método 'crear()' no implementado");
     }
 
-    actualizarR(id, datos) {
-        throw new Error("Método 'actualizarR()' no implementado");
+    editar(id, datos) {
+        throw new Error("Método 'editar()' no implementado");
     }
 
-    eliminarR(id) {
-        throw new Error("Método 'eliminarR()' no implementado");
+    eliminar(id) {
+        throw new Error("Método 'eliminar()' no implementado");
     }
 
 }

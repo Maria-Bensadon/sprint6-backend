@@ -7,7 +7,7 @@ const alumnoSchema = new mongoose.Schema({
     usuarioID: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario',
-        require: true
+        required: true
     },
 
     nombre: {
@@ -18,11 +18,6 @@ const alumnoSchema = new mongoose.Schema({
     avatar: {
         type: String,
         default: ''
-    },
-    nivel: {
-        type: String,
-        default: 'basico', // 'basico', 'intermedio', 'avanzado'
-        trim: true
     },
 
     tienePlan: {

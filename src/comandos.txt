@@ -15,7 +15,24 @@ git commit --amend -m "Nuevo mensaje corregido"
 git push --force-with-lease
 
 
+------------------------------------------------
 
--------------------------------------------------
+# Ver todas las ramas locales y remotas (incluye main y origin/main)
+git branch -a
+
+# Ver ramas con su último commit y seguimiento remoto
+git branch -vv -a
+
+# Ver qué ramas ya están mergeadas en main
+git branch --merged main
+
+# Ver qué ramas todavía NO están mergeadas en main
+git branch --no-merged main
+
+# Ver los commits de main sin cambiar de tu rama actual
+git log main --oneline
 
 
+------------------------------------------------
+# cambiar nombre de rama
+git branch -m feature/cursos cursos

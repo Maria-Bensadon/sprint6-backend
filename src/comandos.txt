@@ -1,0 +1,21 @@
+
+// GIT HUB
+
+# Crear una nueva rama y posicionarte en ella
+git checkout -b nombre-de-la-rama
+
+# Salir de la rama (volver a main)
+git checkout main
+
+# Corregir el mensaje del último commit (antes de hacer push)
+git commit --amend -m "Nuevo mensaje corregido"
+
+# Corregir el mensaje del último commit (después de hacer push)
+git commit --amend -m "Nuevo mensaje corregido"
+git push --force-with-lease
+
+
+
+-------------------------------------------------
+
+

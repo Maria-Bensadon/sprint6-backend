@@ -4,13 +4,14 @@ import {
 } from '../controllers/cursoController.js';
 
 import express from 'express';
+import { esAdmin, verificarToken } from '../middlewares/authMiddleware.js';
 
 const cursoRouter = express.Router();
 
 cursoRouter.get("/", obtenerTodosController);
 cursoRouter.get("/:id", obtenerPorIdController);
-cursoRouter.post("/", agregarCursoController);
-cursoRouter.put("/:id", editarCursoController);
-cursoRouter.delete("/:id", eliminarCursoController);
+cursoRouter.post("/", verificarToken, esAdmin, agregarCursoController);
+cursoRouter.put("/:id", verificarToken, esAdmin, editarCursoController);
+cursoRouter.delete("/:id", verificarToken, esAdmin, eliminarCursoController);
 
 export default cursoRouter; 

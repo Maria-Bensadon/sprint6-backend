@@ -13,3 +13,62 @@ git commit --amend -m "Nuevo mensaje corregido"
 # Corregir el mensaje del último commit (después de hacer push)
 git commit --amend -m "Nuevo mensaje corregido"
 git push --force-with-lease
+
+-------------------------------------------------
+
+// admins
+
+{
+    "email": "gabriela22@gmail.com",
+    "contrasenia": "akhdgakg525"
+}
+
+
+
+// alumnos
+{
+    "email": "usuarioeditadogmail.com",
+    "contrasenia": "111"
+}
+
+
+id alumnos
+
+{
+    "mensaje": "Alumno agregado",
+    "datos": {
+        "email": "prueba@mail.com",
+        "rol": "estudiante",
+        "_id": "6b20a8cbad97811ab89239fc",
+        "createdAt": "2026-12-15T02:41:15.425Z",
+        "updatedAt": "2026-12-15T02:41:15.425Z",
+        "__v": 0
+    }
+}
+
+{
+    "mensaje": "Alumno agregado",
+    "datos": {
+        "email": "alumno1@mail.com",
+        "rol": "estudiante",
+        "_id": "6b20a91ead97811ab89239fe", // alumno id
+        "createdAt": "2026-12-15T02:42:38.156Z",
+        "updatedAt": "2026-12-15T02:42:38.156Z",
+        "__v": 0
+    }
+}
+
+
+edicion
+
+{
+    "mensaje": "usuario editado",
+    "datos": {
+        "_id": "6b1df3dda5e343b0a7a28293",
+        "email": "usuario@gmail.com",
+        "rol": "estudiante",
+        "createdAt": "2026-12-13T01:24:45.846Z",
+        "updatedAt": "2026-12-13T01:24:45.846Z",
+        "__v": 0
+    }
+}

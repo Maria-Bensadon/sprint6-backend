@@ -7,6 +7,7 @@ import cursoRouter from './src/routes/cursoRoutes.js';
 import authRouter from './src/routes/authRoutes.js';
 import usuarioRouter from './src/routes/usuarioRoutes.js';
 import alumnoRouter from './src/routes/alumnoRoutes.js';
+import inscripcionRouter from './src/routes/inscripcionRoutes.js';
 
 const app = express();
 
@@ -27,10 +28,11 @@ conexionDB();
 //     console.log('si anda')
 // });
  
-app.use('/cursos', cursoRouter);
-app.use('/auth', authRouter);
-app.use('/usuarios', usuarioRouter);
-app.use('/alumnos', alumnoRouter); 
+app.use('/api/cursos', cursoRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/usuarios', usuarioRouter);
+app.use('/api/alumnos', alumnoRouter);
+app.use('/api/inscripciones', inscripcionRouter);
 
 
 

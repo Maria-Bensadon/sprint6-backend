@@ -19,11 +19,6 @@ const alumnoSchema = new mongoose.Schema({
         type: String,
         default: ''
     },
-    nivel: {
-        type: String,
-        default: 'basico', // 'basico', 'intermedio', 'avanzado'
-        trim: true
-    },
 
     tienePlan: {
         type: Boolean,

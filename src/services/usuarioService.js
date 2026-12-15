@@ -58,7 +58,14 @@ export async function agregarUsuario(datos) {
 
 export async function editarUsuario(id, datos) {
     try {
+
+        // Si viene contraseña, encriptarla antes de guardar
+        if (datos.contrasenia) {
+            datos.contrasenia = await bcrypt.hash(datos.contrasenia, 10);
+        }
+
         return await UsuarioRepository.editar(id, datos);
+
     } catch (error) {
         console.error(`Error en editarUsuario(): `, error.message);
         throw error;

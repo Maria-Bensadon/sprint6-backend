@@ -2,6 +2,7 @@ import CursoRepository from "../repositories/cursoRepository.js";
 
 
 export async function obtenerTodosLosCursos() {
+    
     try {
         return await CursoRepository.obtenerTodos();
     } catch (error) {
@@ -10,9 +11,13 @@ export async function obtenerTodosLosCursos() {
 };
 
 export async function obtenerPorId(id) {
+
     try {
+
         return await CursoRepository.encontrar(id);
+
     } catch (error) {
+
         console.error(`Error en obtenerPorId(): `, error.message);
         throw error;
     }

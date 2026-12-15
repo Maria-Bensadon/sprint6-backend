@@ -27,8 +27,11 @@ class AlumnoRepository extends IRepository {
     async buscarPorUsuario(datos) {
         try {
             const { usuarioID } = datos;
+
             const encontrado = await alumnos.findOne({ usuarioID });
+
             return encontrado;
+            
         } catch (error) {
             console.error(`Error al buscar alumno por usuario (repo): `, error.message);
             throw error;
